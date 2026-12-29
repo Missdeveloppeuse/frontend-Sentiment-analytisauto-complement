@@ -76,8 +76,7 @@ def page_sentiment():
     st.title("Analyse de sentiment de tweets en français")
     st.write("Classification Positive / Negative")
     modele, tokenizer = charger("sentiment")
-    modele, tokenizer = charger("sentiment")
-    maxlen = modele.input_shape[1]
+    maxlen = 54
 
     texte = st.text_area("Tweet", key="tweet", placeholder="Écrivez un tweet en français...")
     st.button("Analyser", type="primary")
