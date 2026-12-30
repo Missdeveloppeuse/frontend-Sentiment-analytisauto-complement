@@ -8,7 +8,7 @@ import streamlit as st
 from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing.sequence import pad_sequences
 
-DOSSIER = Path(__file__).resolve().parent / "modeles"
+DOSSIER = Path(__file__).resolve().parent
 
 st.set_page_config(page_title="Mes modèles NLP", page_icon="💬", layout="wide")
 
