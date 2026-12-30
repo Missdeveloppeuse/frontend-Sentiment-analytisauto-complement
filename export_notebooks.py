@@ -1,21 +1,38 @@
-# Collez chaque bloc dans une NOUVELLE cellule à la fin du notebook correspondant,
-# après l'entraînement, puis téléchargez les fichiers produits.
+import pickle
+import tensorflow as tf
 
-# ===== notebookdeepfinal =====
-import json, pickle, tensorflow as tf
-b_gru_model.save("sentiment.keras", include_optimizer=False)
-pickle.dump(tokenizer, open("tokenizer_sentiment.pkl", "wb"))
-json.dump({"maxlen": int(x_train.shape[1])}, open("config_sentiment.json", "w"))
+
+#modele sentiment
+best_modelesimplernnmodel.save(
+    "best_modelesimplernn.keras",
+    include_optimizer=False
+)
+
+with open("tokenizer_sentiment.pkl", "wb") as f:
+    pickle.dump(tokenizer, f)
+
 print(tf.__version__)
 
-# ===== notebookfrench =====
-import pickle, tensorflow as tf
-lstm_model.save("francais.keras", include_optimizer=False)
-pickle.dump(tokenizer, open("tokenizer_francais.pkl", "wb"))
+#modele francais
+
+lstm_model.save(
+    "lstmfrancais.h5",
+    include_optimizer=False
+)
+
+with open("tokenizer_francais.pkl", "wb") as f:
+    pickle.dump(tokenizer, f)
+
 print(tf.__version__)
 
-# ===== notebookwolof =====
-import pickle, tensorflow as tf
-lstm_model.save("wolof.keras", include_optimizer=False)
-pickle.dump(tokenizer, open("tokenizer_wolof.pkl", "wb"))
+
+#modele wolof
+lstm_model.save(
+    "lstmwolof.h5",
+    include_optimizer=False
+)
+
+with open("tokenizer_wolof.pkl", "wb") as f:
+    pickle.dump(tokenizer, f)
+
 print(tf.__version__)
